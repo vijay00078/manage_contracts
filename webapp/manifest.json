@@ -1,0 +1,129 @@
+{
+  "_version": "1.81.0",
+  "sap.app": {
+    "id": "managecontracts",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.2",
+      "toolsId": "20f48e32-56fb-41b0-9668-fc5b6372eb25"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.148.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "managecontracts.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "detailPages",
+        "controlId": "splitApp",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "managecontracts.view",
+        "async": true,
+        "viewPath": "managecontracts.view",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "master",
+          "pattern": "",
+          "target": [
+            "master",
+            "detailEmpty"
+          ]
+        },
+        {
+          "name": "detail",
+          "pattern": "contract/{id}",
+          "target": [
+            "master",
+            "detail"
+          ]
+        },
+        {
+          "name": "create",
+          "pattern": "create",
+          "target": [
+            "master",
+            "detail"
+          ]
+        }
+      ],
+      "targets": {
+        "master": {
+          "id": "master",
+          "name": "Master",
+          "controlAggregation": "masterPages"
+        },
+        "detail": {
+          "id": "detail",
+          "name": "Detail",
+          "controlAggregation": "detailPages"
+        },
+        "detailEmpty": {
+          "id": "detailEmpty",
+          "name": "DetailEmpty",
+          "controlAggregation": "detailPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "managecontracts.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

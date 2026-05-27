@@ -1,0 +1,14 @@
+<mvc:View
+    controllerName="managecontracts.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="detailEmptyPage" showHeader="false">
+        <content>
+            <MessagePage
+                title="Manage Sales Contracts"
+                text="Select a contract from the list to view its details."
+                icon="sap-icon://document-text"
+                description="Or click 'Create Contract' to add a new one." />
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,44 @@
+/* Custom premium styling for Manage Contracts SplitApp */
+
+/* Master list active item highlight */
+.sapMList .sapMLIBSelected {
+    background-color: #e5f0fa !important;
+    border-left: 4px solid #0a6ed1 !important;
+}
+
+/* Object Header gradient and modern spacing */
+.sapMOH {
+    background: linear-gradient(to right, #ffffff, #f3f4f6) !important;
+    border-bottom: 1px solid #e4e4e4;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* IconTabBar modern styling */
+.sapMITBTextOnly .sapMITBItem {
+    transition: all 0.2s ease;
+}
+
+/* Form panels elevation */
+.sapUiFormResLayout {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Better table row hovers */
+.sapMListTblRow:hover {
+    background-color: #f8fbff !important;
+}
+
+/* Avatar styling */
+.sapFAvatar {
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+/* Make standard page background softer */
+.sapUiStdPage {
+    background-color: #f7f9fc;
+}

@@ -1,0 +1,61 @@
+<mvc:View
+    controllerName="managecontracts.controller.Master"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page id="masterPage" title="Contracts" class="sapUiStdPage">
+        <headerContent>
+            <Avatar initials="JD" displaySize="XS" class="sapUiSmallMarginEnd"/>
+        </headerContent>
+        <subHeader>
+            <Toolbar>
+                <SearchField id="searchField" showRefreshButton="true" placeholder="Search Contracts..." tooltip="Search for Contract ID or Customer" width="100%" liveChange=".onSearch" />
+            </Toolbar>
+        </subHeader>
+        <content>
+            <List
+                id="contractsList"
+                items="{/contracts}"
+                mode="SingleSelectMaster"
+                selectionChange=".onContractSelect"
+                growing="true"
+                growingScrollToLoad="true"
+                updateFinished=".onUpdateFinished">
+                
+                <infoToolbar>
+                    <OverflowToolbar>
+                        <Label id="listInfo" text="Items ({= ${/contracts}.length })" />
+                    </OverflowToolbar>
+                </infoToolbar>
+
+                <items>
+                    <ObjectListItem
+                        type="Navigation"
+                        press=".onContractSelect"
+                        title="{id}"
+                        number="{
+                            parts:[{path:'netValue'}],
+                            type: 'sap.ui.model.type.Float',
+                            formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }
+                        }"
+                        numberUnit="{currency}">
+                        <firstStatus>
+                            <ObjectStatus text="{status}" state="{= ${status} === 'Completed' ? 'Success' : (${status} === 'In Process' ? 'Information' : 'None') }" />
+                        </firstStatus>
+                        <attributes>
+                            <ObjectAttribute text="{soldToName}" />
+                            <ObjectAttribute text="{type} | {validFrom}" />
+                        </attributes>
+                    </ObjectListItem>
+                </items>
+            </List>
+        </content>
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button text="Create Contract" press=".onCreateContract" type="Transparent" icon="sap-icon://add" />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

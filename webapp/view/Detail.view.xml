@@ -1,0 +1,138 @@
+<mvc:View
+    controllerName="managecontracts.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+
+    <Page id="detailPage" showNavButton="{device>/system/phone}" navButtonPress=".onNavBack" title="Manage Sales Contracts">
+        <content>
+            <ObjectHeader 
+                title="{= ${/ui/mode} === 'create' ? 'New Sales Contract' : 'Contract ' + ${/draft/id} }"
+                intro="{= ${/ui/mode} === 'display' ? 'Display Mode (VA43)' : (${/ui/mode} === 'edit' ? 'Change Mode (VA42)' : 'Create Mode (VA41)') }"
+                number="{
+                    parts:[{path:'/draft/netValue'}],
+                    type: 'sap.ui.model.type.Float',
+                    formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }
+                }"
+                numberUnit="{/draft/currency}"
+                class="sapUiResponsivePadding--header">
+                
+                <statuses>
+                    <ObjectStatus text="{/draft/status}" visible="{= ${/ui/mode} !== 'create'}" state="{= ${/draft/status} === 'Completed' ? 'Success' : (${/draft/status} === 'In Process' ? 'Information' : 'None') }" />
+                </statuses>
+                <attributes>
+                    <ObjectAttribute title="Sold-To Party" text="{/draft/soldToName}" active="true" visible="{= ${/ui/mode} !== 'create'}" />
+                    <ObjectAttribute title="Validity" text="{/draft/validFrom} to {/draft/validTo}" visible="{= ${/ui/mode} !== 'create'}" />
+                </attributes>
+            </ObjectHeader>
+
+            <IconTabBar id="iconTabBar" selectedKey="{/ui/activeTab}" class="sapUiResponsiveContentPadding">
+                <items>
+                    
+                    <IconTabFilter key="header" text="Header Data">
+                        <layout:Grid defaultSpan="L6 M6 S12" class="sapUiSmallMarginTop">
+                            
+                            <f:SimpleForm title="Organizational Data" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" emptySpanL="0" emptySpanM="0" columnsL="1" columnsM="1">
+                                <f:content>
+                                    <Label text="Contract Type" />
+                                    <Select selectedKey="{/draft/type}" editable="{/ui/isEdit}">
+                                        <core:Item key="CQ" text="CQ - Quantity Contract" />
+                                        <core:Item key="WK" text="WK - Value Contract" />
+                                    </Select>
+                                    
+                                    <Label text="Sales Org." />
+                                    <Input value="{/draft/salesOrg}" editable="{/ui/isEdit}" />
+                                    
+                                    <Label text="Dist. Channel" />
+                                    <Input value="{/draft/distChannel}" editable="{/ui/isEdit}" />
+                                </f:content>
+                            </f:SimpleForm>
+
+                            <f:SimpleForm title="Partners &amp; Validity" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" emptySpanL="0" emptySpanM="0" columnsL="1" columnsM="1">
+                                <f:content>
+                                    <Label text="Sold-To Party" />
+                                    <!-- Use Select for dropdown reliability, as per angular fixes -->
+                                    <Select selectedKey="{/draft/soldTo}" editable="{/ui/isEdit}" change=".onCustomerChange">
+                                        <core:Item key="" text="Select Party" />
+                                        <core:Item key="1000001" text="1000001 - Inland Inc." />
+                                        <core:Item key="1000002" text="1000002 - Global Retail Corp" />
+                                        <core:Item key="1000003" text="1000003 - Tech Solutions LLC" />
+                                    </Select>
+                                    <Input value="{/draft/soldToName}" editable="false" />
+                                    
+                                    <Label text="Valid From" />
+                                    <DatePicker value="{/draft/validFrom}" valueFormat="yyyy-MM-dd" displayFormat="yyyy-MM-dd" editable="{/ui/isEdit}" />
+                                    
+                                    <Label text="Valid To" />
+                                    <DatePicker value="{/draft/validTo}" valueFormat="yyyy-MM-dd" displayFormat="yyyy-MM-dd" editable="{/ui/isEdit}" />
+                                </f:content>
+                            </f:SimpleForm>
+
+                        </layout:Grid>
+                    </IconTabFilter>
+
+                    <IconTabFilter key="items" text="Item Overview ({= ${/draft/items}.length || 0 })">
+                        <Table items="{path: '/draft/items'}" mode="{= ${/ui/isEdit} ? 'Delete' : 'None' }" delete=".onRemoveItem">
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title text="Contract Items" level="H2"/>
+                                    <ToolbarSpacer />
+                                    <Button text="Add Row" icon="sap-icon://add" press=".onAddItem" visible="{/ui/isEdit}" />
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column width="4rem"><Text text="Item" /></Column>
+                                <Column width="12rem"><Text text="Material" /></Column>
+                                <Column><Text text="Description" /></Column>
+                                <Column width="6rem"><Text text="Target Qty" /></Column>
+                                <Column width="4rem"><Text text="UoM" /></Column>
+                                <Column width="8rem" hAlign="End"><Text text="Net Price" /></Column>
+                                <Column width="8rem" hAlign="End"><Text text="Net Value" /></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{itemNo}" />
+                                        <Input value="{material}" editable="{/ui/isEdit}" showSuggestion="true" suggestionItems="{/materials}" change=".onMaterialChange">
+                                            <suggestionItems>
+                                                <core:Item key="{id}" text="{name}" />
+                                            </suggestionItems>
+                                        </Input>
+                                        <Text text="{description}" />
+                                        <Input value="{
+                                            path: 'quantity', 
+                                            type: 'sap.ui.model.type.Integer'
+                                        }" editable="{/ui/isEdit}" change=".onQuantityOrPriceChange" />
+                                        <Text text="{uom}" />
+                                        <Input value="{
+                                            path: 'netPrice', 
+                                            type: 'sap.ui.model.type.Float',
+                                            formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }
+                                        }" editable="{/ui/isEdit}" change=".onQuantityOrPriceChange" textAlign="End" />
+                                        <ObjectNumber number="{
+                                            parts:[{path:'netValue'}],
+                                            type: 'sap.ui.model.type.Float',
+                                            formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }
+                                        }" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </IconTabFilter>
+                    
+                </items>
+            </IconTabBar>
+        </content>
+        
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button text="Edit" type="Emphasized" press=".navigateToEdit" visible="{= ${/ui/mode} === 'display'}" />
+                <Button text="Save" type="Emphasized" press=".saveContract" visible="{/ui/isEdit}" />
+                <Button text="Cancel" type="Transparent" press=".cancelEdit" visible="{/ui/isEdit}" />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
